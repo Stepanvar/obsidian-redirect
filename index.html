@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open in Obsidian…</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 480px; margin: 4em auto; padding: 0 1em; line-height: 1.5; color: #333; }
+    code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; }
+    .err { color: #b00; }
+  </style>
+</head>
+<body>
+  <h2 id="title">Opening in Obsidian…</h2>
+  <p id="msg">If nothing happens after a few seconds, you don't have Obsidian installed or the vault isn't synced.</p>
+  <p>Manual link: <code id="manual"></code></p>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const vault = p.get('vault') || 'Life';
+    const file = p.get('file') || 'claude-status.md';
+    const target = `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(file)}`;
+    document.getElementById('manual').textContent = target;
+    location.replace(target);
+  </script>
+  <noscript>
+    <p class="err">JavaScript required to construct the obsidian:// URL.</p>
+  </noscript>
+</body>
+</html>
